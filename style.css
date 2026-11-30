@@ -154,7 +154,7 @@ img {
 
 .qiblah-info {
     position: absolute;
-    right: 0;
+    right: 60px;
     bottom: 2px;
     display: flex;
     align-items: center;
@@ -168,8 +168,8 @@ img {
 }
 
 .compass-icon {
-    width: 15px;
-    height: 15px;
+    width: 24px;
+    height: 24px;
     display: block;
     flex-shrink: 0;
     transition: transform 0.3s ease;
@@ -183,7 +183,7 @@ img {
     line-height: 1.4;
     color: #23353B;
     opacity: 0.85;
-    margin: 8px 0 0 0;
+    margin: 20px 0 0 0;
 }
 
 .kiblat-note[hidden] {
@@ -220,6 +220,10 @@ img {
 
     .prayer-location {
         font-size: 0.95rem;
+    }
+    .qiblah-info {
+    position: absolute;
+    right: 20px;
     }
 
     #updatelocation {
