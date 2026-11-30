@@ -154,7 +154,7 @@ img {
 
 .qiblah-info {
     position: absolute;
-    right: 60px;
+    right: 0;
     bottom: 2px;
     display: flex;
     align-items: center;
@@ -168,8 +168,8 @@ img {
 }
 
 .compass-icon {
-    width: 24px;
-    height: 24px;
+    width: 15px;
+    height: 15px;
     display: block;
     flex-shrink: 0;
     transform-origin: center;
@@ -205,7 +205,7 @@ img {
     line-height: 1.4;
     color: #23353B;
     opacity: 0.85;
-    margin: 16px 0 0 0;
+    margin: 8px 0 0 0;
 }
 
 .kiblat-note[hidden] {
@@ -222,6 +222,239 @@ img {
     background-color: #F2E8D5;
 }
 
+/* Mental Sum Card */
+.mental-sum-section {
+    background-color: #FFEA61; /* Pop sunny yellow */
+    padding: 20px 22px;
+}
+
+.ms-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.ms-link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    color: #5D5344;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.ms-link-btn[hidden],
+.ms-setup[hidden],
+.ms-quiz[hidden],
+.ms-done[hidden],
+.ms-feedback-row[hidden],
+.ms-next-btn[hidden],
+.ms-error[hidden] {
+    display: none;
+}
+
+.ms-setup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.ms-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    font-size: 0.9rem;
+    color: #2c3e50;
+}
+
+.ms-field label {
+    min-width: 84px;
+    flex-shrink: 0;
+}
+
+.ms-field input {
+    font-family: 'Courier New', monospace;
+    font-size: 0.92rem;
+    font-weight: bold;
+    color: #2c3e50;
+    background: #fff;
+    border: 1px solid rgba(93, 83, 68, 0.35);
+    border-radius: 6px;
+    padding: 6px 9px;
+}
+
+.ms-field input::placeholder {
+    font-weight: normal;
+    font-size: 0.82rem;
+    color: #8c8275;
+}
+
+#ms_tables {
+    flex: 1;
+    max-width: 240px;
+    min-width: 0;
+}
+
+#ms_attempts {
+    width: 72px;
+}
+
+#ms_start {
+    align-self: center;
+    margin-top: 6px;
+}
+
+.ms-btn,
+.ms-next-btn {
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: #2c3e50;
+    background-color: #88C477;
+    border: 1px solid rgba(93, 83, 68, 0.35);
+    border-radius: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(44, 62, 80, 0.15);
+    transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.ms-next-btn {
+    background-color: #FF10F0;
+}
+
+.ms-btn:hover:not(:disabled),
+.ms-next-btn:hover:not(:disabled) {
+    box-shadow: 0 3px 7px rgba(44, 62, 80, 0.22);
+}
+
+.ms-btn:active:not(:disabled),
+.ms-next-btn:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(44, 62, 80, 0.15);
+}
+
+.ms-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.ms-error {
+    width: 100%;
+    margin: 4px 0 0 0;
+    font-size: 0.8rem;
+    color: #b03a2e;
+}
+
+.ms-quiz {
+    display: flex;
+    flex-direction: column;
+}
+
+.ms-progress {
+    align-self: flex-start;
+    font-size: 0.9rem;
+    font-weight: normal;
+    line-height: 1.3;
+    color: #5D5344;
+    margin-bottom: 18px;
+}
+
+.ms-question-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.ms-question {
+    font-size: 1.35rem;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #2c3e50;
+    white-space: nowrap;
+}
+
+#ms_answer {
+    width: 78px;
+    font-family: 'Courier New', monospace;
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-align: center;
+    color: #2c3e50;
+    background: #fff;
+    border: 1px solid rgba(93, 83, 68, 0.45);
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+.ms-feedback-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+    line-height: 1.4;
+}
+
+.ms-feedback {
+    font-size: 0.92rem;
+    font-weight: bold;
+}
+
+.ms-feedback.is-correct {
+    color: #2e7d32;
+}
+
+.ms-feedback.is-incorrect {
+    color: #b03a2e;
+}
+
+.ms-score {
+    align-self: flex-end;
+    margin-top: 22px;
+    font-size: 0.78rem;
+    font-weight: normal;
+    line-height: 1.3;
+    color: #7A7062;
+}
+
+.ms-done {
+    display: flex;
+    flex-direction: column;
+}
+
+.ms-final-score {
+    font-size: 1.15rem;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #2c3e50;
+}
+
+.ms-done-msg {
+    margin: 10px 0 0 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #5D5344;
+}
+
+.ms-luffy-img {
+    display: block;
+    object-position: center 20%;
+    margin: 14px 0 18px 0;
+}
+
+#ms_again {
+    align-self: center;
+}
+
 /* Mobile Responsiveness */
 @media (max-width: 480px) {
     body {
@@ -230,6 +463,10 @@ img {
     
     .section {
         padding: 15px;
+    }
+
+    .mental-sum-section {
+        padding: 18px;
     }
 
     .header h2 {
@@ -244,13 +481,13 @@ img {
         font-size: 0.95rem;
     }
 
-    .qiblah-info {
-    position: absolute;
-    right: 20px;
-    }
-
     #updatelocation {
         font-size: 0.72rem;
         padding: 3px 7px;
+    }
+
+    .ms-field input,
+    #ms_answer {
+        font-size: 1rem;
     }
 }

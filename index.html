@@ -23,8 +23,8 @@
                     <span class="loading">Fetching times...</span>
                 </div>
                 <div id="qiblah_info" class="qiblah-info">
-                    <svg id="qiblah_compass" class="compass-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" style="display: block; transform: rotate(292.6deg);" aria-hidden="true">
-                        <circle cx="20" cy="20" r="12"></circle>
+                    <svg id="qiblah_compass" class="compass-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: block; transform: rotate(292.6deg);" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9.5"></circle>
                         <polygon points="12 5 15 13 12 11.2 9 13 12 5" fill="currentColor" stroke="none"></polygon>
                     </svg>
                     <span id="qiblah_angle">292.6°</span>
@@ -50,8 +50,59 @@
             <img src="barista-cleaning-table-while-wearing-medical-mask.jpg" alt="Wiping table">
         </div>
 
+        <div class="section mental-sum-section">
+            <div class="ms-header">
+                <div class="duty-label">mental sum time:</div>
+                <button id="ms_reset" class="ms-link-btn" hidden>edit</button>
+            </div>
+
+            <!-- Setup View -->
+            <div id="ms_setup" class="ms-setup">
+                <div class="ms-field">
+                    <label for="ms_tables">tables:</label>
+                    <input id="ms_tables" type="text" placeholder="e.g. 9, 6-9, 3,7,9">
+                </div>
+                <div class="ms-field">
+                    <label for="ms_attempts">attempts:</label>
+                    <input id="ms_attempts" type="number" inputmode="numeric" min="1" max="100" value="10">
+                </div>
+                <button id="ms_start" class="ms-btn">start</button>
+                <p id="ms_error" class="ms-error" hidden></p>
+            </div>
+
+            <!-- Active Quiz View -->
+            <div id="ms_quiz" class="ms-quiz" hidden>
+                <div id="ms_progress" class="ms-progress">Qn. 1 of 10</div>
+                <div class="ms-question-row">
+                    <span id="ms_question" class="ms-question">9 × 2 =</span>
+                    <input id="ms_answer" type="number" inputmode="numeric" pattern="[0-9]*" autocomplete="off">
+                    <button id="ms_ok" class="ms-btn">go</button>
+                </div>
+                <div id="ms_feedback_row" class="ms-feedback-row" hidden>
+                    <span id="ms_feedback" class="ms-feedback"></span>
+                    <button id="ms_next" class="ms-next-btn" aria-label="Next question">next!</button>
+                </div>
+                <div id="ms_score" class="ms-score">score: 0 / 0</div>
+            </div>
+
+            <!-- End Summary View -->
+            <div id="ms_done" class="ms-done" hidden>
+                <div id="ms_final_score" class="ms-final-score">score: 0 / 10</div>
+                <p class="ms-done-msg">Well done keep on trying you'll be the best!</p>
+                <!-- Drop luffy.jpg in your root folder or replace src with an image URL -->
+                <img
+                    class="ms-luffy-img"
+                    src="luffy.jpg"
+                    alt="Monkey D. Luffy"
+                    onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 500 220%22%3E%3Crect width=%22500%22 height=%22220%22 fill=%22%23f5e4b7%22/%3E%3Cpath d=%22M175 130 C175 72, 325 72, 325 130 Z%22 fill=%22%23e8b949%22 stroke=%22%235d4037%22 stroke-width=%225%22/%3E%3Crect x=%22177%22 y=%22114%22 width=%22146%22 height=%2216%22 fill=%22%23d32f2f%22/%3E%3Cellipse cx=%22250%22 cy=%22133%22 rx=%22135%22 ry=%2216%22 fill=%22%23f2c963%22 stroke=%22%235d4037%22 stroke-width=%225%22/%3E%3C/svg%3E';"
+                >
+                <button id="ms_again" class="ms-btn">play again</button>
+            </div>
+        </div>
+
     </div>
 
     <script type="module" src="script.js"></script>
+    <script type="module" src="mental-sum.js"></script>
 </body>
 </html>
