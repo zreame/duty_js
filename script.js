@@ -22,13 +22,27 @@ function getDayOfMonthGMT8(date = new Date()) {
 
 function updatePrayerLabel(location, angle, isGlobal = false, method = "") {
   const labelEl = document.getElementById("prayer_location");
+  const qiblahEl = document.getElementById("qiblah_info");
   const noteEl = document.getElementById("kiblat_note");
   if (!labelEl) {
     console.error("Location element not found in DOM");
     return;
   }
 
-  labelEl.innerHTML = `<strong>${toTitleCase(location)}| Kiblat: ${angle}</strong>`;
+  labelEl.textContent = toTitleCase(location);
+
+  const numericAngle = parseFloat(String(angle));
+  const rotation = Number.isNaN(numericAngle) ? 0 : numericAngle;
+
+  if (qiblahEl) {
+    qiblahEl.innerHTML = `
+      <svg id="qiblah_compass" class="compass-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="display: block; transform: rotate(${rotation}deg);" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"></circle>
+        <polygon points="12 5 15 13 12 11.2 9 13 12 5" fill="currentColor" stroke="none"></polygon>
+      </svg>
+      <span id="qiblah_angle">${angle}</span>
+    `;
+  }
 
   if (noteEl) {
     if (isGlobal) {

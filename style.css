@@ -41,13 +41,15 @@ body {
 }
 
 .duty-label { 
-    font-weight: bold; 
+    font-weight: normal; 
     font-family: 'Courier New', monospace; 
-    font-size: 1.1rem; 
-    color: #2c3e50; 
+    font-size: 0.95rem; 
+    color: #5D5344; 
 }
 
 .status-val { 
+    font-size: 1.15rem;
+    font-weight: bold;
     color: #e67e22; 
     text-transform: uppercase;
 }
@@ -76,18 +78,17 @@ img {
 }
 
 .prayer-section .duty-label {
-    font-weight: 600;
-    letter-spacing: 0.02em;
     white-space: nowrap;
     margin: 0;
 }
 
 .prayer-location {
     font-family: 'Courier New', monospace;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: bold;
+    line-height: 1.3;
     color: #2c3e50;
-    margin-top: 2px;
+    margin-top: 4px;
     word-break: break-word;
 }
 
@@ -125,23 +126,53 @@ img {
     cursor: not-allowed;
 }
 
-#prayer_list {
-    margin-top: 15px;
+.prayer-body {
+    position: relative;
+    margin-top: 12px;
     border-top: 1px solid #f0f0f0;
-    padding-top: 10px;
+    padding-top: 8px;
 }
 
 .prayer-row {
     display: flex;
     justify-content: flex-start;
-    gap: 15px;
-    padding: 4px 0;
+    gap: 12px;
+    line-height: 1.25;
+    padding: 2px 0;
     color: #5D5344;
 }
 
-.prayer-row span {
-    width: 100px;
+.prayer-row span:first-child {
+    width: 90px;
     display: inline-block;
+}
+
+.prayer-row span:last-child {
+    color: #2c3e50;
+    font-weight: normal;
+}
+
+.qiblah-info {
+    position: absolute;
+    right: 0;
+    bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1.25;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.compass-icon {
+    width: 15px;
+    height: 15px;
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
 }
 
 .kiblat-note {
@@ -152,7 +183,7 @@ img {
     line-height: 1.4;
     color: #23353B;
     opacity: 0.85;
-    margin: 12px 0 0 0;
+    margin: 8px 0 0 0;
 }
 
 .kiblat-note[hidden] {
@@ -187,9 +218,12 @@ img {
         font-size: 0.85rem;
     }
 
+    .prayer-location {
+        font-size: 0.95rem;
+    }
+
     #updatelocation {
         font-size: 0.72rem;
         padding: 3px 7px;
     }
 }
-
