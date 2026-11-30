@@ -85,6 +85,7 @@ function initMentalSum() {
 
   if (!setupEl || !quizEl || !doneEl) return;
 
+  let lastTablesRaw = tablesInput ? tablesInput.value.trim() : "";
   let activeTables = [9];
   let totalAttempts = 10;
   let currentAttempt = 0;
@@ -156,7 +157,8 @@ function initMentalSum() {
 
   function startSession(resetDeck = true) {
     clearAdvanceTimer();
-    const parsedTables = parseTablesInput(tablesInput.value);
+    const cleanedTables = tablesInput.value.trim();
+    const parsedTables = parseTablesInput(cleanedTables);
     const parsedAttempts = parseInt(attemptsInput.value, 10);
 
     if (!parsedTables) {
@@ -174,6 +176,7 @@ function initMentalSum() {
     }
 
     errorEl.hidden = true;
+    lastTablesRaw = cleanedTables;
     activeTables = parsedTables;
     totalAttempts = parsedAttempts;
     currentAttempt = 0;
@@ -182,6 +185,9 @@ function initMentalSum() {
     if (resetDeck || deck.length === 0) {
       deck = buildShuffledDeck(activeTables);
     }
+
+    tablesInput.value = lastTablesRaw;
+    attemptsInput.value = String(totalAttempts);
 
     setupEl.hidden = true;
     doneEl.hidden = true;
@@ -196,11 +202,14 @@ function initMentalSum() {
     if (!awaitingNext) return;
 
     if (currentAttempt >= totalAttempts) {
-      clearScrollTimer();
       quizEl.hidden = true;
+      resetBtn.hidden = true;
       doneEl.hidden = false;
       finalScoreEl.textContent = `score: ${score} / ${totalAttempts}`;
-      againBtn.focus();
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+      ensureCardVisible();
       return;
     }
 
@@ -258,11 +267,22 @@ function initMentalSum() {
     clearScrollTimer();
     awaitingNext = false;
     lockedValue = "";
+
+    if (lastTablesRaw) {
+      tablesInput.value = lastTablesRaw;
+    }
+    attemptsInput.value = String(totalAttempts);
+    errorEl.hidden = true;
+
     quizEl.hidden = true;
     doneEl.hidden = true;
     resetBtn.hidden = true;
     setupEl.hidden = false;
-    tablesInput.focus();
+
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    ensureCardVisible();
   }
 
   // Keep input value locked during feedback pause without using readOnly
@@ -276,9 +296,21 @@ function initMentalSum() {
     }
   });
 
-  // Scroll card cleanly above the OSK whenever focus enters the answer box
+  // Scroll card cleanly above the OSK whenever focus enters an input box
   answerInput.addEventListener("focus", () => {
     if (!quizEl.hidden && !awaitingNext) {
+      ensureCardVisible();
+    }
+  });
+
+  tablesInput.addEventListener("focus", () => {
+    if (!setupEl.hidden) {
+      ensureCardVisible();
+    }
+  });
+
+  attemptsInput.addEventListener("focus", () => {
+    if (!setupEl.hidden) {
       ensureCardVisible();
     }
   });
@@ -307,7 +339,7 @@ function initMentalSum() {
   startBtn.addEventListener("click", () => startSession(true));
   okBtn.addEventListener("click", checkAnswer);
   nextBtn.addEventListener("click", advanceQuestion);
-  againBtn.addEventListener("click", () => startSession(false));
+  againBtn.addEventListener("click", returnToSetup);
   resetBtn.addEventListener("click", returnToSetup);
 
   answerInput.addEventListener("keydown", (e) => {
