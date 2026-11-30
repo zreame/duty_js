@@ -250,7 +250,6 @@ img {
 .ms-setup[hidden],
 .ms-quiz[hidden],
 .ms-done[hidden],
-.ms-feedback-row[hidden],
 .ms-next-btn[hidden],
 .ms-error[hidden] {
     display: none;
@@ -400,8 +399,14 @@ img {
     align-items: center;
     justify-content: center;
     gap: 12px;
+    min-height: 22px;
     margin-top: 28px;
     line-height: 1.4;
+}
+
+.ms-feedback-row[hidden] {
+    display: flex;
+    visibility: hidden;
 }
 
 .ms-feedback {

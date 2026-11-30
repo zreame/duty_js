@@ -70,6 +70,7 @@ function initMentalSum() {
   const errorEl = document.getElementById("ms_error");
 
   const progressEl = document.getElementById("ms_progress");
+  const questionRow = quizEl.querySelector(".ms-question-row");
   const questionEl = document.getElementById("ms_question");
   const answerInput = document.getElementById("ms_answer");
   const okBtn = document.getElementById("ms_ok");
@@ -90,6 +91,7 @@ function initMentalSum() {
   let deck = [];
   let currentCard = null;
   let awaitingNext = false;
+  let lockedValue = "";
   let advanceTimer = null;
 
   function clearAdvanceTimer() {
@@ -110,13 +112,13 @@ function initMentalSum() {
     clearAdvanceTimer();
     currentCard = drawNextCard();
     awaitingNext = false;
+    lockedValue = "";
 
     progressEl.textContent = `Qn. ${currentAttempt + 1} of ${totalAttempts}`;
     questionEl.textContent = `${currentCard.left} × ${currentCard.right} =`;
     scoreEl.textContent = `score: ${score} / ${currentAttempt}`;
 
     answerInput.value = "";
-    answerInput.readOnly = false;
     okBtn.disabled = false;
 
     feedbackRow.hidden = true;
@@ -126,7 +128,7 @@ function initMentalSum() {
     feedbackEl.textContent = "";
     feedbackEl.className = "ms-feedback";
 
-    answerInput.focus();
+    answerInput.focus({ preventScroll: true });
   }
 
   function startSession(resetDeck = true) {
@@ -186,15 +188,15 @@ function initMentalSum() {
 
     const rawVal = answerInput.value.trim();
     if (rawVal === "") {
-      answerInput.focus();
+      answerInput.focus({ preventScroll: true });
       return;
     }
 
     const userAns = Number(rawVal);
     currentAttempt += 1;
     awaitingNext = true;
+    lockedValue = rawVal;
 
-    answerInput.readOnly = true;
     okBtn.disabled = true;
 
     const isCorrect = userAns === currentCard.answer;
@@ -205,7 +207,7 @@ function initMentalSum() {
       nextBtn.hidden = true;
     } else {
       const isLastQuestion = currentAttempt >= totalAttempts;
-      feedbackEl.textContent = `incorrect, answer is ${currentCard.answer}`;
+      feedbackEl.textContent = `incorrect, answer is ${currentCard.answer}.`;
       feedbackEl.className = "ms-feedback is-incorrect";
       nextBtn.textContent = isLastQuestion ? "end!" : "next!";
       nextBtn.setAttribute("aria-label", isLastQuestion ? "End quiz" : "Next question");
@@ -216,7 +218,7 @@ function initMentalSum() {
     feedbackRow.hidden = false;
 
     if (isCorrect) {
-      answerInput.focus();
+      answerInput.focus({ preventScroll: true });
       advanceTimer = setTimeout(advanceQuestion, CORRECT_DELAY_MS);
     } else {
       nextBtn.focus();
@@ -226,11 +228,40 @@ function initMentalSum() {
   function returnToSetup() {
     clearAdvanceTimer();
     awaitingNext = false;
+    lockedValue = "";
     quizEl.hidden = true;
     doneEl.hidden = true;
     resetBtn.hidden = true;
     setupEl.hidden = false;
     tablesInput.focus();
+  }
+
+  // Keep input value locked during feedback pause without using readOnly
+  answerInput.addEventListener("beforeinput", (e) => {
+    if (awaitingNext) e.preventDefault();
+  });
+
+  answerInput.addEventListener("input", () => {
+    if (awaitingNext) {
+      answerInput.value = lockedValue;
+    }
+  });
+
+  // Reset stale focus on tap so mobile browsers always re-open a dismissed OSK
+  answerInput.addEventListener("pointerdown", () => {
+    if (document.activeElement === answerInput) {
+      answerInput.blur();
+    }
+  });
+
+  if (questionRow) {
+    questionRow.addEventListener("click", (e) => {
+      if (e.target === okBtn || e.target === answerInput) return;
+      if (document.activeElement === answerInput) {
+        answerInput.blur();
+      }
+      answerInput.focus({ preventScroll: true });
+    });
   }
 
   // Prevent tapping "go" from stealing focus and dismissing the mobile OSK
