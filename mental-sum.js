@@ -205,7 +205,7 @@ function initMentalSum() {
       nextBtn.hidden = true;
     } else {
       const isLastQuestion = currentAttempt >= totalAttempts;
-      feedbackEl.textContent = `incorrect, answer is ${currentCard.answer}.`;
+      feedbackEl.textContent = `incorrect, answer is ${currentCard.answer}`;
       feedbackEl.className = "ms-feedback is-incorrect";
       nextBtn.textContent = isLastQuestion ? "end!" : "next!";
       nextBtn.setAttribute("aria-label", isLastQuestion ? "End quiz" : "Next question");
@@ -216,6 +216,7 @@ function initMentalSum() {
     feedbackRow.hidden = false;
 
     if (isCorrect) {
+      answerInput.focus();
       advanceTimer = setTimeout(advanceQuestion, CORRECT_DELAY_MS);
     } else {
       nextBtn.focus();
@@ -231,6 +232,10 @@ function initMentalSum() {
     setupEl.hidden = false;
     tablesInput.focus();
   }
+
+  // Prevent tapping "go" from stealing focus and dismissing the mobile OSK
+  okBtn.addEventListener("pointerdown", (e) => e.preventDefault());
+  okBtn.addEventListener("mousedown", (e) => e.preventDefault());
 
   startBtn.addEventListener("click", () => startSession(true));
   okBtn.addEventListener("click", checkAnswer);
