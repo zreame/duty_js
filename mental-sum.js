@@ -63,6 +63,7 @@ function initMentalSum() {
   const quizEl = document.getElementById("ms_quiz");
   const doneEl = document.getElementById("ms_done");
   const resetBtn = document.getElementById("ms_reset");
+  const cardEl = setupEl ? setupEl.closest(".mental-sum-section") : null;
 
   const tablesInput = document.getElementById("ms_tables");
   const attemptsInput = document.getElementById("ms_attempts");
@@ -70,7 +71,7 @@ function initMentalSum() {
   const errorEl = document.getElementById("ms_error");
 
   const progressEl = document.getElementById("ms_progress");
-  const questionRow = quizEl.querySelector(".ms-question-row");
+  const questionRow = quizEl ? quizEl.querySelector(".ms-question-row") : null;
   const questionEl = document.getElementById("ms_question");
   const answerInput = document.getElementById("ms_answer");
   const okBtn = document.getElementById("ms_ok");
@@ -93,12 +94,30 @@ function initMentalSum() {
   let awaitingNext = false;
   let lockedValue = "";
   let advanceTimer = null;
+  let scrollTimer = null;
 
   function clearAdvanceTimer() {
     if (advanceTimer !== null) {
       clearTimeout(advanceTimer);
       advanceTimer = null;
     }
+  }
+
+  function clearScrollTimer() {
+    if (scrollTimer !== null) {
+      clearTimeout(scrollTimer);
+      scrollTimer = null;
+    }
+  }
+
+  function ensureCardVisible() {
+    if (!cardEl) return;
+    clearScrollTimer();
+    cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    scrollTimer = setTimeout(() => {
+      cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      scrollTimer = null;
+    }, 280);
   }
 
   function drawNextCard() {
@@ -128,7 +147,11 @@ function initMentalSum() {
     feedbackEl.textContent = "";
     feedbackEl.className = "ms-feedback";
 
-    answerInput.focus({ preventScroll: true });
+    if (document.activeElement === answerInput) {
+      answerInput.focus({ preventScroll: true });
+    } else {
+      answerInput.focus();
+    }
   }
 
   function startSession(resetDeck = true) {
@@ -173,6 +196,7 @@ function initMentalSum() {
     if (!awaitingNext) return;
 
     if (currentAttempt >= totalAttempts) {
+      clearScrollTimer();
       quizEl.hidden = true;
       doneEl.hidden = false;
       finalScoreEl.textContent = `score: ${score} / ${totalAttempts}`;
@@ -188,7 +212,10 @@ function initMentalSum() {
 
     const rawVal = answerInput.value.trim();
     if (rawVal === "") {
-      answerInput.focus({ preventScroll: true });
+      if (document.activeElement === answerInput) {
+        answerInput.blur();
+      }
+      answerInput.focus();
       return;
     }
 
@@ -221,12 +248,14 @@ function initMentalSum() {
       answerInput.focus({ preventScroll: true });
       advanceTimer = setTimeout(advanceQuestion, CORRECT_DELAY_MS);
     } else {
+      clearScrollTimer();
       nextBtn.focus();
     }
   }
 
   function returnToSetup() {
     clearAdvanceTimer();
+    clearScrollTimer();
     awaitingNext = false;
     lockedValue = "";
     quizEl.hidden = true;
@@ -247,6 +276,13 @@ function initMentalSum() {
     }
   });
 
+  // Scroll card cleanly above the OSK whenever focus enters the answer box
+  answerInput.addEventListener("focus", () => {
+    if (!quizEl.hidden && !awaitingNext) {
+      ensureCardVisible();
+    }
+  });
+
   // Reset stale focus on tap so mobile browsers always re-open a dismissed OSK
   answerInput.addEventListener("pointerdown", () => {
     if (document.activeElement === answerInput) {
@@ -260,7 +296,7 @@ function initMentalSum() {
       if (document.activeElement === answerInput) {
         answerInput.blur();
       }
-      answerInput.focus({ preventScroll: true });
+      answerInput.focus();
     });
   }
 
