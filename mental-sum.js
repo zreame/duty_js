@@ -1,6 +1,12 @@
 const MULTIPLIERS = [2, 3, 4, 5, 6, 7, 8, 9];
 const CORRECT_DELAY_MS = 650;
 
+function trackEvent(eventName, params = {}) {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", eventName, params);
+  }
+}
+
 function parseTablesInput(raw) {
   const cleaned = raw.trim();
   if (!cleaned) return null;
@@ -206,6 +212,11 @@ function initMentalSum() {
       resetBtn.hidden = true;
       doneEl.hidden = false;
       finalScoreEl.textContent = `score: ${score} / ${totalAttempts}`;
+      trackEvent("quiz_complete", {
+        score,
+        total_attempts: totalAttempts,
+        tables: lastTablesRaw,
+      });
       if (document.activeElement instanceof HTMLElement) {
         document.activeElement.blur();
       }
